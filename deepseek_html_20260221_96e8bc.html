@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครสมาชิก | เนยยปฏิปทา-อานาปานสติ</title>
+    <!-- Noto Sans Thai (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Noto Sans Thai', sans-serif;
+            background: #e6f0da; /* pastel light green background */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+            line-height: 1.6;
+            color: #2c3e2f;
+        }
+        .form-container {
+            max-width: 950px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(3px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0, 20, 10, 0.15);
+            padding: 30px 35px;
+            border: 1px solid #f0f7e6;
+        }
+        /* golden pastel accent */
+        .header-decoration {
+            background: linear-gradient(95deg, #f9e6b3 0%, #fdffcd 50%, #f9e6b3 100%);
+            padding: 20px 25px;
+            border-radius: 40px 40px 20px 20px;
+            margin-bottom: 25px;
+            border-left: 6px solid #c4a962;
+            box-shadow: 0 6px 12px rgba(196, 169, 98, 0.2);
+        }
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #4f5e3a;
+            letter-spacing: 0.01em;
+            margin-bottom: 0.4rem;
+            line-height: 1.3;
+        }
+        .subhead {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: #3f5335;
+            margin-top: 8px;
+            background: rgba(255, 250, 225, 0.7);
+            padding: 12px 18px;
+            border-radius: 50px;
+            border-left: 4px solid #b5b87b;
+        }
+        .subhead-secondary {
+            background: #eaf2dc;
+            padding: 15px 20px;
+            border-radius: 26px;
+            margin: 25px 0 20px;
+            font-size: 1.1rem;
+            color: #2e462b;
+            border: 1px dashed #b3bf97;
+            box-shadow: inset 0 1px 4px #d4e2ca;
+        }
+        .contact-line {
+            display: inline-block;
+            background: #d6e3cd;
+            border-radius: 60px;
+            padding: 8px 22px;
+            font-weight: 500;
+            color: #2b4d23;
+            margin-top: 12px;
+            font-size: 1.1rem;
+            border: 1px solid #b5c7a3;
+        }
+        .form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+        .form-card {
+            background: #fefefc;
+            border-radius: 30px;
+            padding: 24px 28px;
+            box-shadow: 0 8px 18px -6px #b9c9ad;
+            border: 1px solid #e1efd4;
+        }
+        label {
+            font-weight: 500;
+            font-size: 1.1rem;
+            color: #2d4a2a;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .label-hint {
+            font-size: 0.9rem;
+            font-weight: 350;
+            color: #596e4b;
+            margin-left: 8px;
+        }
+        input, select, textarea, .other-input {
+            font-family: 'Noto Sans Thai', sans-serif;
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 1rem;
+            border: 2px solid #d1dfc2;
+            border-radius: 55px;
+            background: white;
+            transition: 0.2s;
+            margin-top: 5px;
+            margin-bottom: 8px;
+        }
+        textarea {
+            border-radius: 30px;
+            min-height: 100px;
+            resize: vertical;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #b7c99a;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(184, 201, 130, 0.25);
+        }
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 30px;
+            align-items: center;
+            margin: 10px 0 5px;
+        }
+        .radio-option, .check-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .radio-option input, .check-option input {
+            width: 22px;
+            height: 22px;
+            margin: 0;
+            accent-color: #9bb87f;
+        }
+        .other-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+            width: 100%;
+        }
+        .other-container input[type="radio"], .other-container input[type="checkbox"] {
+            width: 22px;
+            flex-shrink: 0;
+        }
+        .other-text {
+            flex: 1 1 240px;
+        }
+        .datetime-wrapper {
+            background: #e7f2de;
+            border-radius: 40px;
+            padding: 20px 22px;
+            margin-top: 12px;
+        }
+        .row-2col {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        .col {
+            flex: 1 1 200px;
+        }
+        .btn-submit {
+            background: #c4a962; /* golden pastel */
+            border: none;
+            padding: 18px 30px;
+            font-size: 1.6rem;
+            font-weight: 600;
+            font-family: 'Noto Sans Thai', sans-serif;
+            color: #2f4025;
+            border-radius: 60px;
+            box-shadow: 0 8px 0 #8f7a48, 0 10px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: 0.1s ease;
+            width: 100%;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            border: 2px solid #e6d8a6;
+        }
+        .btn-submit:hover {
+            background: #dbbc74;
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #8f7a48, 0 14px 20px rgba(0,0,0,0.1);
+        }
+        .btn-submit:active {
+            transform: translateY(8px);
+            box-shadow: 0 0 0 #8f7a48, 0 10px 20px rgba(0,0,0,0.1);
+        }
+        /* thank you panel (hidden by default) */
+        .thankyou-panel {
+            background: #eef7e6;
+            border-radius: 50px;
+            padding: 45px 30px;
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: 450;
+            color: #1e4d2b;
+            border: 6px solid #f9eab0;
+            box-shadow: inset 0 2px 15px #cfbf8f;
+            margin: 30px 0;
+            line-height: 1.6;
+            word-break: keep-all;
+        }
+        .hidden {
+            display: none;
+        }
+        .inline-flex {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        hr {
+            border: 1px solid #e2dbb0;
+            margin: 15px 0;
+        }
+        small {
+            color: #5f7353;
+        }
+        .date-limit-note {
+            background: #fffbdf;
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+        }
+        /* disable past dates via js will handle min */
+    </style>
+</head>
+<body>
+<div class="form-container" id="mainFormContainer">
+    <div class="header-decoration">
+        <h1>สมัครสมาชิก เนยยปฏิปทา-อานาปานสติ <br>โดย พระอาจารย์ ธีร์ ธีรชโย</h1>
+        <div class="subhead">📿 ผู้ที่สนใจเข้าร่วมปฏิบัติธรรมตามแนวทาง "เนยยปฏิปทา-อานาปานสติ" โดยพระอาจารย์ ธีร์ ธีรชโย <br>ณ ภูตถาคต (Buddha Valley) อ.เชียงคาน จ.เลย</div>
+        <div class="subhead-secondary">สามารถกรอกรายละเอียดของท่านเพื่อสมัครสมาชิกและจองวัน-เวลาในการปุจฉา-วิสัชนา (สอบถามความเข้าใจ)</div>
+        <span class="contact-line">📞 ติดต่อสอบถาม: คุณกุ้ง โทร./ไลน์ : 081-6418871</span>
+    </div>
+
+    <!-- main form -->
+    <form id="dhammaForm" class="form-grid">
+        <!-- all inputs are named exactly to match google form entry IDs (parsed from your link) 
+             entry.517826020 = คำนำหน้า + อื่นๆ
+             we'll combine via hidden or custom logic -->
+        <input type="hidden" name="usp" value="pp_url">
+        
+        <!-- 1. คำนำหน้า complex -->
+        <div class="form-card">
+            <label>1. คำนำหน้า <span class="label-hint"></span></label>
+            <div class="radio-group" id="prefixGroup">
+                <div class="radio-option"><input type="radio" name="entry.517826020" value="พระ" id="pre1"> <label for="pre1">พระ</label></div>
+                <div class="radio-option"><input type="radio" name="entry.517826020" value="สามเณร" id="pre2"> <label for="pre2">สามเณร</label></div>
+                <div class="radio-option"><input type="radio" name="entry.517826020" value="นักบวชหญิง/ภิกษุณี/สามเณรี" id="pre3"> <label for="pre3">นักบวชหญิง/ภิกษุณี/สามเณรี</label></div>
+                <div class="radio-option"><input type="radio" name="entry.517826020" value="แม่ชี" id="pre4"> <label for="pre4">แม่ชี</label></div>
+                <div class="radio-option"><input type="radio" name="entry.517826020" value="นาย" id="pre5"> <label for="pre5">นาย</label></div>
+                <div class="radio-option"><input type="radio" name="entry.517826020" value="นางสาว" id="pre6"> <label for="pre6">นางสาว</label></div>
+                <div class="radio-option"><input type="radio" name="entry.517826020" value="นาง" id="pre7"> <label for="pre7">นาง</label></div>
+                <div class="other-container">
+                    <input type="radio" name="entry.517826020" value="อื่นๆ" id="preOther" class="other-radio">
+                    <label for="preOther" style="margin:0">อื่นๆ</label>
+                    <input type="text" class="other-text" id="prefixOtherInput" placeholder="โปรดระบุคำนำหน้า" style="border-radius:60px;">
+                </div>
+            </div>
+            <!-- hidden input to combine "อื่นๆ" text if needed : we handle via js before submit -->
+        </div>
+
+        <!-- 2. ชื่อ-นามสกุล/ฉายา -->
+        <div class="form-card">
+            <label>2. ชื่อ-นามสกุล / ระบุฉายา (กรณีพระภิกษุ/สามเณร)</label>
+            <input type="text" name="entry.1594728076" required placeholder="เช่น สุพีระ ชนะชัย หรือ ฉายา ธีรปญฺโญ">
+        </div>
+
+        <!-- 3. อายุ (ปี) -->
+        <div class="form-card">
+            <label>3. อายุ (ปี)</label>
+            <input type="number" name="entry.1206791559" min="1" max="120" required placeholder="จำนวนปี">
+        </div>
+
+        <!-- 4. อายุ (พรรษา) หรือ "ไม่มี" -->
+        <div class="form-card">
+            <label>4. อายุ (พรรษา) กรณีพระภิกษุ (ถ้าไม่ใช่พระภิกษุ พิมพ์ "ไม่มี")</label>
+            <input type="text" name="entry.161587179" required placeholder="เช่น 10 หรือ ไม่มี">
+        </div>
+
+        <!-- 5. เบอร์โทรศัพท์ 10 หลัก -->
+        <div class="form-card">
+            <label>5. เบอร์โทรศัพท์ (10 หลัก)</label>
+            <input type="tel" name="entry.382307157" pattern="\d{10}" maxlength="10" placeholder="0812345678" required>
+        </div>
+
+        <!-- 6. ที่อยู่ปัจจุบัน -->
+        <div class="form-card">
+            <label>6. ที่อยู่ปัจจุบัน</label>
+            <input type="text" name="entry.1370178234" required placeholder="บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด">
+        </div>
+
+        <!-- 7. วันเวลา + จองคิว ห้ามซ้ำ (frontend check) -->
+        <div class="form-card">
+            <label>7. เลือกวัน เวลา ในการเข้ารับการปุจฉา-วิสัชนา</label>
+            <div class="datetime-wrapper">
+                <div class="date-limit-note">📅 เลือกได้ตั้งแต่วันที่ 1 เม.ย. ถึง 24 ก.ค. (เฉพาะ 2 ช่วงเวลา)</div>
+                <div class="row-2col">
+                    <div class="col">
+                        <label>📆 วันที่:</label>
+                        <input type="date" name="booking_date" id="bookingDate" min="2025-04-01" max="2025-07-24" required>
+                    </div>
+                    <div class="col">
+                        <label>⏰ ช่วงเวลา:</label>
+                        <select name="booking_slot" id="bookingSlot" required>
+                            <option value="">--เลือกเวลา--</option>
+                            <option value="10.00-12.00">10.00-12.00 น.</option>
+                            <option value="14.00-16.00">14.00-16.00 น.</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- hidden field that matches google form entry for วัน-เวลา (text) we will combine and set to entry.1226824509 -->
+                <input type="hidden" name="entry.1226824509" id="combinedDateTime">
+                <small>⚠️ ระบบจะป้องกันการจองซ้ำในวันและเวลาเดียวกัน (ภายในหน้านี้)</small>
+                <div id="slotWarning" style="color:#b34a4a; font-weight:400; margin-top:8px;"></div>
+            </div>
+        </div>
+
+        <!-- 8. เหตุผล long -->
+        <div class="form-card">
+            <label>8. เหตุผลที่สนใจปฏิบัติตามเนยยปฏิปทา-อานาปานสติ</label>
+            <textarea name="entry.951011617" required></textarea>
+        </div>
+
+        <!-- 9. แนวทางการปฏิบัติที่ผ่านมา (หลายตัว) -->
+        <div class="form-card">
+            <label>9. แนวทางการปฏิบัติที่ผ่านมา (เลือกได้มากกว่า 1)</label>
+            <div class="checkbox-group" id="practiceGroup">
+                <div class="check-option"><input type="checkbox" name="entry.783569866" value="อานาปานสติ" id="p1"> <label for="p1">อานาปานสติ</label></div>
+                <div class="check-option"><input type="checkbox" name="entry.783569866" value="พอง-หยุบ" id="p2"> <label for="p2">พอง-หยุบ</label></div>
+                <div class="check-option"><input type="checkbox" name="entry.783569866" value="กสิณ" id="p3"> <label for="p3">กสิณ</label></div>
+                <div class="check-option"><input type="checkbox" name="entry.783569866" value="พรหมวิหาร เช่น เมตตาภาวนา" id="p4"> <label for="p4">พรหมวิหาร เช่น เมตตาภาวนา</label></div>
+                <div class="check-option"><input type="checkbox" name="entry.783569866" value="อนุสติ" id="p5"> <label for="p5">อนุสติ</label></div>
+                <div class="check-option"><input type="checkbox" name="entry.783569866" value="อิริยาบถบรรพ" id="p6"> <label for="p6">อิริยาบถบรรพ</label></div>
+                <div class="check-option"><input type="checkbox" name="entry.783569866" value="เนยยปฏิปทา" id="p7"> <label for="p7">เนยยปฏิปทา</label></div>
+                <div class="check-option"><input type="checkbox" name="entry.783569866" value="ไม่เคยปฏิบัติแนวทางใดๆ มาก่อน" id="p8"> <label for="p8">ไม่เคยปฏิบัติแนวทางใดๆ มาก่อน</label></div>
+                <div class="other-container">
+                    <input type="checkbox" name="entry.783569866" value="อื่นๆ" id="practiceOther" class="other-check">
+                    <label for="practiceOther" style="margin:0">อื่นๆ</label>
+                    <input type="text" class="other-text" id="practiceOtherInput" placeholder="โปรดระบุ">
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. ยินดี/ไม่ยินดี ตามข้อกำหนด -->
+        <div class="form-card">
+            <label>10. ข้าพเจ้ายินดีที่จะปฏิบัติตามข้อกำหนด ของแนวทางเนยยปฏิปทา ทุกประการ</label>
+            <div class="radio-group">
+                <div class="radio-option"><input type="radio" name="entry.736170071" value="ยินดี" required id="agree1"> <label for="agree1">ยินดี</label></div>
+                <div class="radio-option"><input type="radio" name="entry.736170071" value="ไม่ยินดี" id="agree2"> <label for="agree2">ไม่ยินดี</label></div>
+            </div>
+        </div>
+
+        <!-- submit button -->
+        <button type="submit" class="btn-submit">ส่งข้อมูลเพื่อสมัคร</button>
+    </form>
+
+    <!-- thank you panel (hidden initially) -->
+    <div id="thankyouPanel" class="thankyou-panel hidden">
+        ✅ ข้อมูลที่ท่านส่งมานั้น ทางแอดมินจะติดต่อกลับผ่านเบอร์โทรศัพท์ เพื่อยืนยันวัน-เวลา ในการปุจฉา-วิสัชนา ต่อไป
+    </div>
+</div>
+
+<script>
+    (function() {
+        // helper: booked slots storage (simple local memory)
+        let bookedSlots = JSON.parse(localStorage.getItem('bookedSlots_dhamma')) || [];
+
+        function saveBookedSlots() {
+            localStorage.setItem('bookedSlots_dhamma', JSON.stringify(bookedSlots));
+        }
+
+        const dateInput = document.getElementById('bookingDate');
+        const slotSelect = document.getElementById('bookingSlot');
+        const warningSpan = document.getElementById('slotWarning');
+        const combinedHidden = document.getElementById('combinedDateTime');
+        const form = document.getElementById('dhammaForm');
+        const container = document.getElementById('mainFormContainer');
+        const thankyouDiv = document.getElementById('thankyouPanel');
+
+        // set min/max dates
+        const today = new Date();
+        const minDate = '2025-04-01';
+        const maxDate = '2025-07-24';
+        dateInput.setAttribute('min', minDate);
+        dateInput.setAttribute('max', maxDate);
+
+        // check duplicate booking
+        function checkSlotAvailability() {
+            const selectedDate = dateInput.value;
+            const selectedSlot = slotSelect.value;
+            if (!selectedDate || !selectedSlot) return true;
+
+            const conflict = bookedSlots.some(item => item.date === selectedDate && item.slot === selectedSlot);
+            if (conflict) {
+                warningSpan.innerText = '⚠️ วันและเวลานี้ถูกจองแล้ว กรุณาเลือกอื่น';
+                return false;
+            } else {
+                warningSpan.innerText = '✓ สามารถจองได้';
+                return true;
+            }
+        }
+
+        dateInput.addEventListener('change', checkSlotAvailability);
+        slotSelect.addEventListener('change', checkSlotAvailability);
+
+        // intercept form submit
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // 1. process "อื่นๆ" คำนำหน้า
+            const prefixRadio = document.querySelector('input[name="entry.517826020"]:checked');
+            if (!prefixRadio) { alert('กรุณาเลือกคำนำหน้า'); return; }
+            let prefixValue = prefixRadio.value;
+            if (prefixRadio.id === 'preOther') {
+                const otherText = document.getElementById('prefixOtherInput').value.trim();
+                if (!otherText) { alert('กรุณากรอกคำนำหน้าอื่นๆ'); return; }
+                prefixValue = 'อื่นๆ: ' + otherText;
+                // set the actual radio value to include other text? but we override hidden? we directly set hidden via new input
+            }
+            // create or modify hidden field for prefix
+            let prefixHidden = document.querySelector('input[name="entry.517826020"]');
+            if (prefixHidden.type !== 'hidden') {
+                // we have multiple radio, we'll rebuild.
+                // easier: remove all name=entry.517826020 radio and set one hidden
+                const radios = document.querySelectorAll('input[name="entry.517826020"]');
+                radios.forEach(r => r.removeAttribute('name'));
+                // create hidden
+                const newHidden = document.createElement('input');
+                newHidden.type = 'hidden';
+                newHidden.name = 'entry.517826020';
+                newHidden.value = prefixValue;
+                form.appendChild(newHidden);
+            } else {
+                // if already hidden updated?
+            }
+
+            // 2. process checkbox "อื่นๆ" for practice
+            const practiceCheckboxes = document.querySelectorAll('#practiceGroup input[type=checkbox][name="entry.783569866"]:not(.other-check)');
+            const practiceValues = [];
+            practiceCheckboxes.forEach(cb => { if (cb.checked) practiceValues.push(cb.value); });
+            const otherCheck = document.getElementById('practiceOther');
+            if (otherCheck.checked) {
+                const otherPractice = document.getElementById('practiceOtherInput').value.trim();
+                if (!otherPractice) { alert('กรุณากรอกข้อความอื่นๆ สำหรับแนวทางปฏิบัติ'); return; }
+                practiceValues.push('อื่นๆ: ' + otherPractice);
+            }
+            if (practiceValues.length === 0) { alert('กรุณาเลือกแนวทางปฏิบัติอย่างน้อย 1'); return; }
+            
+            // remove existing checkbox fields and add hidden list
+            document.querySelectorAll('input[name="entry.783569866"]').forEach(el => el.remove());
+            practiceValues.forEach(val => {
+                const inp = document.createElement('input');
+                inp.type = 'hidden';
+                inp.name = 'entry.783569866';
+                inp.value = val;
+                form.appendChild(inp);
+            });
+
+            // 3. date+time combine and validate duplicate
+            if (!dateInput.value || !slotSelect.value) { alert('กรุณาเลือกวันและเวลา'); return; }
+            if (!checkSlotAvailability()) { alert('วันและเวลานี้ถูกจองแล้ว กรุณาเลือกใหม่'); return; }
+
+            // format as desired (example "ช่วงเช้า ตั้งแต่เวลา 10.00-12.00 น." but simpler)
+            const thaiTime = slotSelect.value === '10.00-12.00' ? 'ช่วงเช้า ตั้งแต่เวลา 10.00-12.00 น.' : 'ช่วงบ่าย ตั้งแต่เวลา 14.00-16.00 น.';
+            const displayDate = new Date(dateInput.value).toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+            const finalDateTime = `วันที่ ${displayDate} , ${thaiTime}`;
+            combinedHidden.value = finalDateTime;
+
+            // also add date and slot to booked list
+            bookedSlots.push({ date: dateInput.value, slot: slotSelect.value });
+            saveBookedSlots();
+
+            // 4. check ยินดี
+            const agreeRadio = document.querySelector('input[name="entry.736170071"]:checked');
+            if (!agreeRadio) { alert('กรุณายืนยันการยินดีปฏิบัติตามข้อกำหนด'); return; }
+
+            // now collect other fields (they have name already entry.*)
+            // but ensure phone number length
+            const phone = document.querySelector('input[name="entry.382307157"]');
+            if (phone.value.length !== 10 || !/^\d+$/.test(phone.value)) {
+                alert('เบอร์โทรศัพท์ต้องเป็นตัวเลข 10 หลัก');
+                return;
+            }
+
+            // Build final form data for google (POST)
+            const formData = new FormData(form);
+            // The google form action url (derived from link)
+            const googleAction = 'https://docs.google.com/forms/d/e/1FAIpQLSe-jlMU6c7ght5ygUtsa4kt3mLJN8DcXyKplMwEea70X-QT3w/formResponse';
+
+            // create a temp iframe or use fetch? but due to CORS we need to submit via POST to _blank or hidden iframe.
+            // Use hidden iframe to avoid redirect / confirmation.
+            const iframe = document.createElement('iframe');
+            iframe.name = 'hidden_iframe';
+            iframe.style.display = 'none';
+            document.body.appendChild(iframe);
+
+            const tempForm = document.createElement('form');
+            tempForm.method = 'POST';
+            tempForm.action = googleAction;
+            tempForm.target = 'hidden_iframe';
+
+            for (let [key, val] of formData.entries()) {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = key;
+                input.value = val;
+                tempForm.appendChild(input);
+            }
+
+            document.body.appendChild(tempForm);
+            tempForm.submit();
+
+            // remove tempForm after submit but keep iframe silent
+            setTimeout(() => {
+                document.body.removeChild(tempForm);
+                // but we keep iframe to avoid warning
+            }, 100);
+
+            // hide form show thank you
+            form.classList.add('hidden');
+            thankyouDiv.classList.remove('hidden');
+            // scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    })();
+</script>
+
+<!-- ensure hidden fields send other data correctly, also manage "อื่นๆ" prefix manually fixed with hidden after -->
+</body>
+</html>
